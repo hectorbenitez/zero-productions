@@ -30,6 +30,8 @@
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @stack('head')
 </head>
 <body class="font-sans antialiased bg-void text-bone min-h-screen flex flex-col selection:bg-riff selection:text-on-riff">
     @include('partials.navbar')

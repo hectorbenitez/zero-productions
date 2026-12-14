@@ -3,6 +3,10 @@
 @section('title', $settings->company_name . ' - Producción de Eventos')
 @section('description', 'Productora de eventos y conciertos de primer nivel. Conoce nuestros próximos eventos.')
 
+@push('head')
+    {!! \App\Support\StructuredData::toScript(\App\Support\StructuredData::organization($settings)) !!}
+@endpush
+
 @php
     // Split the hero title: first line (or word) in bone, the rest in red
     $heroTitle = trim($settings->hero_title ?? $settings->company_name);

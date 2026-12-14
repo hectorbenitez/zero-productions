@@ -9,6 +9,10 @@
 @section('og_title', $event->title)
 @section('og_description', Str::limit(strip_tags($event->description), 160))
 
+@push('head')
+    {!! \App\Support\StructuredData::toScript(\App\Support\StructuredData::event($event, $settings)) !!}
+@endpush
+
 @php
     $date = $event->event_datetime->copy()->locale('es');
     $month = str_replace('.', '', $date->isoFormat('MMM'));
