@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', $settings->company_name . ' - Producción de Eventos')
-@section('description', 'Productora de eventos y conciertos de primer nivel. Conoce nuestros próximos eventos.')
+@section('description', trim((string) $settings->seo_description) ?: 'Productora de eventos y conciertos de primer nivel. Conoce nuestros próximos eventos.')
 
 @push('head')
     {!! \App\Support\StructuredData::toScript(\App\Support\StructuredData::organization($settings)) !!}
@@ -89,11 +89,7 @@
                     <h2 class="font-display font-black uppercase text-[64px] sm:text-[96px] leading-[.86] mt-2">Sobre nosotros</h2>
                 </div>
                 <div>
-                    <p class="text-lg leading-[30px] text-ash mb-6 first-line:text-bone">
-                        Somos una productora de eventos especializada en conciertos y espectáculos en vivo.
-                        Con años de experiencia en la industria, nos dedicamos a crear experiencias inolvidables
-                        para nuestro público, trabajando con los mejores artistas nacionales e internacionales.
-                    </p>
+                    <p class="text-lg leading-[30px] text-ash mb-6 first-line:text-bone whitespace-pre-line">{{ $settings->about }}</p>
                     <x-rf-button :href="route('contact.show')" variant="ghost" icon-right="arrow-right">Conoce más sobre nosotros</x-rf-button>
                 </div>
             </div>

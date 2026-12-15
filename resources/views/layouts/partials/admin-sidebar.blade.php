@@ -3,7 +3,7 @@
         ['route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'icon' => 'home', 'label' => 'Dashboard'],
         ['route' => 'admin.events.index', 'match' => 'admin.events.*', 'icon' => 'date', 'label' => 'Eventos'],
         ['route' => 'admin.settings.edit', 'match' => 'admin.settings.*', 'icon' => 'settings', 'label' => 'Configuración'],
-        ['route' => 'admin.contact-messages.index', 'match' => 'admin.contact-messages.*', 'icon' => 'mail', 'label' => 'Mensajes'],
+        ['route' => 'admin.contact-messages.index', 'match' => 'admin.contact-messages.*', 'icon' => 'mail', 'label' => 'Mensajes', 'badge' => $unreadMessages ?? 0],
     ];
 @endphp
 <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-amp border-r border-rule transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
@@ -23,6 +23,12 @@
                @if(request()->routeIs($item['match'])) aria-current="page" @endif>
                 <x-rock-icon :name="$item['icon']" />
                 {{ $item['label'] }}
+                @if(! empty($item['badge']))
+                    <span class="ml-auto min-w-[1.5rem] px-1.5 py-0.5 bg-riff text-on-riff font-mono text-xs leading-none text-center"
+                          title="{{ $item['badge'] }} sin leer">
+                        {{ $item['badge'] }}<span class="sr-only"> sin leer</span>
+                    </span>
+                @endif
             </a>
         @endforeach
 

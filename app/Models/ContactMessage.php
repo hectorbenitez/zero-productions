@@ -18,9 +18,27 @@ class ContactMessage extends Model
         'name',
         'email',
         'message',
+        'read_at',
     ];
 
     protected $casts = [
         'created_at' => 'datetime',
+        'read_at' => 'datetime',
     ];
+
+    /**
+     * Scope for messages nobody has opened yet.
+     */
+    public function scopeUnread($query)
+    {
+        return $query->whereNull('read_at');
+    }
+
+    /**
+     * Check if the message has been opened.
+     */
+    public function isRead(): bool
+    {
+        return $this->read_at !== null;
+    }
 }

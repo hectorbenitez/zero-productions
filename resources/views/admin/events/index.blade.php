@@ -10,6 +10,28 @@
         </x-rf-button>
     </x-rf-page-header>
 
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+        <nav class="flex flex-wrap gap-2" aria-label="Filtrar eventos">
+            @foreach($filters as $key => $label)
+                <a href="{{ route('admin.events.index', array_filter(['filter' => $key === 'all' ? null : $key, 'q' => $search ?: null])) }}"
+                   @class(['rf-btn !py-2 !px-3 !text-xs', 'rf-btn-secondary' => $filter === $key, 'rf-btn-ghost' => $filter !== $key])
+                   @if($filter === $key) aria-current="page" @endif>
+                    {{ $label }}
+                    <span class="font-mono text-ash">{{ $counts[$key] }}</span>
+                </a>
+            @endforeach
+        </nav>
+
+        <form method="GET" action="{{ route('admin.events.index') }}" class="flex gap-2 w-full lg:w-auto" role="search">
+            @if($filter !== 'all')
+                <input type="hidden" name="filter" value="{{ $filter }}">
+            @endif
+            <label for="q" class="sr-only">Buscar eventos</label>
+            <input type="search" name="q" id="q" value="{{ $search }}" placeholder="Buscar por título, lugar o ciudad" class="rf-input lg:w-72">
+            <x-rf-button type="submit" variant="secondary">Buscar</x-rf-button>
+        </form>
+    </div>
+
     @if($events->count() > 0)
         <div class="rf-table-wrap">
             <table class="rf-table">
@@ -60,6 +82,9 @@
                                     @else
                                         <x-rf-stamp tone="volt" :tilt="0" class="text-xs">Borrador</x-rf-stamp>
                                     @endif
+                                    @if($event->isUpcoming() && $event->links_count === 0)
+                                        <x-rf-stamp tone="volt" :tilt="0" :icon="null" class="text-xs whitespace-nowrap" title="Este evento todavía no tiene enlaces para comprar boletos">Sin boletos</x-rf-stamp>
+                                    @endif
                                     @if($event->is_highlighted)
                                         <x-rf-stamp tone="riff" :tilt="0" :icon="null" class="text-xs whitespace-nowrap" title="Evento destacado">★ Destacado</x-rf-stamp>
                                     @endif
@@ -68,7 +93,11 @@
                             <td class="text-right">
                                 <div class="flex items-center justify-end gap-1">
                                     <x-rf-icon-button icon="edit" label="Editar" :href="route('admin.events.edit', $event)" />
-                                    <x-rf-icon-button icon="external" label="Ver en el sitio" :href="route('events.show', $event)" target="_blank" />
+                                    <x-rf-icon-button icon="external" :label="$event->status === 'published' ? 'Ver en el sitio' : 'Vista previa'" :href="route('events.show', $event)" target="_blank" />
+                                    <form action="{{ route('admin.events.duplicate', $event) }}" method="POST" class="inline">
+                                        @csrf
+                                        <x-rf-icon-button icon="plus" label="Duplicar como borrador" type="submit" />
+                                    </form>
                                     <form action="{{ route('admin.events.destroy', $event) }}"
                                           method="POST"
                                           class="inline"
@@ -93,10 +122,17 @@
     @else
         <div class="rf-panel rf-panel-flat text-center py-12 px-6">
             <x-rock-icon name="date" class="text-smoke mx-auto mb-4" />
+            @if($search !== '' || $filter !== 'all')
+                <p class="text-ash mb-4">No hay eventos que coincidan con este filtro</p>
+                <a href="{{ route('admin.events.index') }}" class="rf-link">
+                    Ver todos los eventos <x-rock-icon name="arrow-right" />
+                </a>
+            @else
             <p class="text-ash mb-4">No hay eventos todavía</p>
             <a href="{{ route('admin.events.create') }}" class="rf-link">
                 Crear el primer evento <x-rock-icon name="arrow-right" />
             </a>
+            @endif
         </div>
     @endif
 @endsection

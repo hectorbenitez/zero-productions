@@ -37,8 +37,9 @@ class EventController extends Controller
      */
     public function show(Event $event): View
     {
-        // Only show published events to public
-        if ($event->status !== 'published') {
+        // Drafts are hidden from the public; signed-in admins see them as a preview
+        $isPreview = $event->status !== 'published';
+        if ($isPreview && ! auth()->check()) {
             abort(404);
         }
 
@@ -49,6 +50,7 @@ class EventController extends Controller
         return view('public.events.show', [
             'settings' => $settings,
             'event' => $event,
+            'isPreview' => $isPreview,
         ]);
     }
 }

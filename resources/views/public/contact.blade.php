@@ -137,6 +137,12 @@
                         @if($settings->hasYoutube())
                             <x-rf-button :href="$settings->youtube_url" variant="secondary" target="_blank" rel="noopener" class="min-w-[160px]">YouTube</x-rf-button>
                         @endif
+                        @if($settings->hasTiktok())
+                            <x-rf-button :href="$settings->tiktok_url" variant="secondary" target="_blank" rel="noopener" class="min-w-[160px]">TikTok</x-rf-button>
+                        @endif
+                        @if($settings->hasSpotify())
+                            <x-rf-button :href="$settings->spotify_url" variant="secondary" target="_blank" rel="noopener" class="min-w-[160px]">Spotify</x-rf-button>
+                        @endif
                     </div>
                 @endif
 

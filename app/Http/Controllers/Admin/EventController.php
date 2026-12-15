@@ -12,17 +12,74 @@ use Illuminate\View\View;
 class EventController extends Controller
 {
     /**
+     * Tabs on the events list, keyed by query value.
+     */
+    private const FILTERS = [
+        'all' => 'Todos',
+        'upcoming' => 'Próximos',
+        'past' => 'Pasados',
+        'draft' => 'Borradores',
+    ];
+
+    /**
      * Display a listing of events.
      */
-    public function index(): View
+    public function index(Request $request): View
     {
-        $events = Event::with('coverImage')
-            ->orderBy('event_datetime', 'desc')
-            ->paginate(20);
+        $filter = $request->query('filter');
+        if (! is_string($filter) || ! array_key_exists($filter, self::FILTERS)) {
+            $filter = 'all';
+        }
+        $search = $request->query('q');
+        $search = is_string($search) ? trim($search) : '';
+
+        $query = Event::with('coverImage')->withCount('links');
+        $this->applyFilter($query, $filter);
+
+        if ($search !== '') {
+            // LOWER() keeps the search case-insensitive on PostgreSQL as well as SQLite
+            $like = '%'.mb_strtolower($search).'%';
+            $query->where(function ($q) use ($like) {
+                $q->whereRaw('LOWER(title) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(venue) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(city) LIKE ?', [$like]);
+            });
+        }
+
+        // Upcoming events read best soonest first; everything else newest first
+        $filter === 'upcoming'
+            ? $query->orderBy('event_datetime', 'asc')
+            : $query->orderBy('event_datetime', 'desc');
+
+        $counts = collect(self::FILTERS)
+            ->map(function (string $label, string $key) {
+                $countQuery = Event::query();
+                $this->applyFilter($countQuery, $key);
+
+                return $countQuery->count();
+            })
+            ->all();
 
         return view('admin.events.index', [
-            'events' => $events,
+            'events' => $query->paginate(20)->withQueryString(),
+            'filter' => $filter,
+            'filters' => self::FILTERS,
+            'counts' => $counts,
+            'search' => $search,
         ]);
+    }
+
+    /**
+     * Narrow an events query to one of the list tabs.
+     */
+    private function applyFilter($query, string $filter): void
+    {
+        match ($filter) {
+            'upcoming' => $query->published()->upcoming(),
+            'past' => $query->published()->past(),
+            'draft' => $query->where('status', 'draft'),
+            default => null,
+        };
     }
 
     /**
@@ -147,6 +204,42 @@ class EventController extends Controller
         return redirect()
             ->route('admin.events.edit', $event)
             ->with('success', 'Evento actualizado exitosamente.');
+    }
+
+    /**
+     * Copy an event as a new draft: details, ticket links, cover and flyer (not the gallery).
+     */
+    public function duplicate(Event $event): RedirectResponse
+    {
+        $event->load(['links', 'coverImage', 'flyerImage']);
+
+        $copy = Event::create([
+            'title' => $event->title.' (copia)',
+            'slug' => Event::generateUniqueSlug($event->title.' copia'),
+            'description' => $event->description,
+            'venue' => $event->venue,
+            'city' => $event->city,
+            'event_datetime' => $event->event_datetime,
+            'status' => 'draft',
+            'is_highlighted' => false,
+        ]);
+
+        foreach ($event->links as $link) {
+            $copy->links()->create($link->only(['label', 'url', 'position']));
+        }
+
+        foreach (['cover' => $event->coverImage, 'flyer' => $event->flyerImage] as $kind => $image) {
+            if ($image) {
+                $copiedImage = $image->duplicateFor($copy, $kind);
+                if ($copiedImage) {
+                    $copy->update([$kind.'_image_id' => $copiedImage->id]);
+                }
+            }
+        }
+
+        return redirect()
+            ->route('admin.events.edit', $copy)
+            ->with('success', 'Evento duplicado como borrador. Revisa la fecha y el título antes de publicarlo.');
     }
 
     /**

@@ -130,6 +130,31 @@ class Image extends Model
     }
 
     /**
+     * Copy this image's bytes into a new image row for another event.
+     */
+    public function duplicateFor(Event $event, string $kind): ?self
+    {
+        $contents = $this->contents();
+        if ($contents === null) {
+            return null;
+        }
+
+        $extension = pathinfo($this->path ?? $this->filename ?? '', PATHINFO_EXTENSION) ?: null;
+
+        return static::create([
+            'event_id' => $event->id,
+            'kind' => $kind,
+            'mime_type' => $this->mime_type,
+            'filename' => $this->filename,
+            'byte_size' => strlen($contents),
+            'checksum' => md5($contents),
+            'path' => static::putContents($contents, $this->mime_type, $extension),
+            'caption' => $this->caption,
+            'position' => $this->position,
+        ]);
+    }
+
+    /**
      * Get the event that owns the image.
      */
     public function event(): BelongsTo

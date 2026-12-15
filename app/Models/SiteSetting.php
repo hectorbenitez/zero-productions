@@ -17,10 +17,26 @@ class SiteSetting extends Model
         'instagram_url',
         'facebook_url',
         'youtube_url',
+        'tiktok_url',
+        'spotify_url',
         'address',
         'hero_title',
         'hero_subtitle',
+        'about_text',
+        'seo_description',
     ];
+
+    /**
+     * Text shown in the home page "Sobre nosotros" section when none is set.
+     */
+    public const DEFAULT_ABOUT_TEXT = 'Somos una productora de eventos especializada en conciertos y espectáculos en vivo. '
+        .'Con años de experiencia en la industria, nos dedicamos a crear experiencias inolvidables '
+        .'para nuestro público, trabajando con los mejores artistas nacionales e internacionales.';
+
+    /**
+     * Site-wide meta description when none is set.
+     */
+    public const DEFAULT_SEO_DESCRIPTION = 'Producción de eventos y conciertos de primer nivel.';
 
     /**
      * Get the singleton site settings instance.
@@ -58,6 +74,38 @@ class SiteSetting extends Model
     }
 
     /**
+     * Check if TikTok URL is set.
+     */
+    public function hasTiktok(): bool
+    {
+        return ! empty($this->tiktok_url);
+    }
+
+    /**
+     * Check if Spotify URL is set.
+     */
+    public function hasSpotify(): bool
+    {
+        return ! empty($this->spotify_url);
+    }
+
+    /**
+     * The "Sobre nosotros" text, or the default.
+     */
+    public function getAboutAttribute(): string
+    {
+        return trim((string) $this->about_text) ?: self::DEFAULT_ABOUT_TEXT;
+    }
+
+    /**
+     * The site-wide meta description, or the default.
+     */
+    public function getMetaDescriptionAttribute(): string
+    {
+        return trim((string) $this->seo_description) ?: self::DEFAULT_SEO_DESCRIPTION;
+    }
+
+    /**
      * Check if WhatsApp is set.
      */
     public function hasWhatsapp(): bool
@@ -85,6 +133,7 @@ class SiteSetting extends Model
      */
     public function hasSocialLinks(): bool
     {
-        return $this->hasInstagram() || $this->hasFacebook() || $this->hasYoutube();
+        return $this->hasInstagram() || $this->hasFacebook() || $this->hasYoutube()
+            || $this->hasTiktok() || $this->hasSpotify();
     }
 }

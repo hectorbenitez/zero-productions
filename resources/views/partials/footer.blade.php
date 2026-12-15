@@ -63,6 +63,18 @@
                                 <x-zp-social-icon name="youtube" class="!w-[18px] !h-[18px]" />
                             </a>
                         @endif
+                        @if($settings->hasTiktok())
+                            <a href="{{ $settings->tiktok_url }}" target="_blank" rel="noopener" class="zp-soc">
+                                <span class="sr-only">TikTok</span>
+                                <x-zp-social-icon name="tiktok" class="!w-[18px] !h-[18px]" />
+                            </a>
+                        @endif
+                        @if($settings->hasSpotify())
+                            <a href="{{ $settings->spotify_url }}" target="_blank" rel="noopener" class="zp-soc">
+                                <span class="sr-only">Spotify</span>
+                                <x-zp-social-icon name="spotify" class="!w-[18px] !h-[18px]" />
+                            </a>
+                        @endif
                         @if($settings->hasWhatsapp())
                             <a href="{{ $settings->whatsapp_url }}" target="_blank" rel="noopener" class="zp-soc">
                                 <span class="sr-only">WhatsApp</span>

@@ -12,9 +12,15 @@
             <span class="rf-label">Editar evento · <span class="rf-code">ID {{ $event->id }}</span></span>
             <h1 class="break-words">{{ $event->title }}</h1>
         </div>
-        <a href="{{ route('events.show', $event) }}" target="_blank" class="rf-link shrink-0">
-            Ver en el sitio <x-rock-icon name="arrow-right" />
-        </a>
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+            <form action="{{ route('admin.events.duplicate', $event) }}" method="POST">
+                @csrf
+                <x-rf-button type="submit" variant="ghost" icon="plus">Duplicar</x-rf-button>
+            </form>
+            <a href="{{ route('events.show', $event) }}" target="_blank" class="rf-link">
+                {{ $event->status === 'published' ? 'Ver en el sitio' : 'Vista previa' }} <x-rock-icon name="arrow-right" />
+            </a>
+        </div>
     </div>
 
     <!-- Event Form -->

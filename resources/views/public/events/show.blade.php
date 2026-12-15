@@ -10,7 +10,11 @@
 @section('og_description', Str::limit(strip_tags($event->description), 160))
 
 @push('head')
-    {!! \App\Support\StructuredData::toScript(\App\Support\StructuredData::event($event, $settings)) !!}
+    @if($isPreview ?? false)
+        <meta name="robots" content="noindex, nofollow">
+    @else
+        {!! \App\Support\StructuredData::toScript(\App\Support\StructuredData::event($event, $settings)) !!}
+    @endif
 @endpush
 
 @php
@@ -21,6 +25,15 @@
 @endphp
 
 @section('content')
+    @if($isPreview ?? false)
+        <div class="bg-volt text-on-volt">
+            <div class="zp-wrap flex flex-wrap items-center justify-between gap-3 py-3 text-sm font-semibold">
+                <span>Vista previa de un borrador. El público no puede ver esta página hasta que publiques el evento.</span>
+                <a href="{{ route('admin.events.edit', $event) }}" class="underline underline-offset-2">Volver a editar</a>
+            </div>
+        </div>
+    @endif
+
     <!-- Hero/Cover (full colour, fades into the ground) -->
     <section class="zp-ev-hero relative h-[440px] sm:h-[560px] overflow-hidden bg-cab">
         @if($event->coverImage)

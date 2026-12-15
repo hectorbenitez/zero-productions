@@ -24,10 +24,18 @@
         </div>
 
         <div class="rf-panel-f">
-            <a href="mailto:{{ $message->email }}" class="rf-btn rf-btn-primary">
+            <a href="mailto:{{ $message->email }}?subject={{ rawurlencode('Re: Tu mensaje a Zero Productions') }}" class="rf-btn rf-btn-primary">
                 <x-rock-icon name="mail" />
                 Responder
             </a>
+
+            <form action="{{ route('admin.contact-messages.unread', $message) }}" method="POST">
+                @csrf
+                <button type="submit" class="rf-btn rf-btn-secondary">
+                    <x-rock-icon name="mail" />
+                    Marcar como no leído
+                </button>
+            </form>
 
             <form action="{{ route('admin.contact-messages.destroy', $message) }}"
                   method="POST"

@@ -120,6 +120,30 @@
                             <p class="rf-error"><x-rock-icon name="alert" />{{ $message }}</p>
                         @enderror
                     </div>
+                    <div class="rf-field">
+                        <label for="tiktok_url" class="rf-label">TikTok</label>
+                        <input type="url"
+                               name="tiktok_url"
+                               id="tiktok_url"
+                               value="{{ old('tiktok_url', $settings->tiktok_url) }}"
+                               class="rf-input"
+                               placeholder="https://tiktok.com/@...">
+                        @error('tiktok_url')
+                            <p class="rf-error"><x-rock-icon name="alert" />{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div class="rf-field">
+                        <label for="spotify_url" class="rf-label">Spotify</label>
+                        <input type="url"
+                               name="spotify_url"
+                               id="spotify_url"
+                               value="{{ old('spotify_url', $settings->spotify_url) }}"
+                               class="rf-input"
+                               placeholder="https://open.spotify.com/...">
+                        @error('spotify_url')
+                            <p class="rf-error"><x-rock-icon name="alert" />{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
             </section>
 
@@ -147,6 +171,42 @@
                                value="{{ old('hero_subtitle', $settings->hero_subtitle) }}"
                                class="rf-input"
                                placeholder="Producción de eventos y conciertos de primer nivel">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Site texts -->
+            <section class="rf-panel rf-panel-flat">
+                <div class="rf-panel-h">
+                    <h2>Textos del Sitio</h2>
+                </div>
+                <div class="rf-panel-b space-y-6">
+                    <div @class(['rf-field', 'is-error' => $errors->has('about_text')])>
+                        <label for="about_text" class="rf-label">Sobre nosotros (Inicio)</label>
+                        <textarea name="about_text"
+                                  id="about_text"
+                                  rows="5"
+                                  maxlength="2000"
+                                  class="rf-input"
+                                  placeholder="{{ \App\Models\SiteSetting::DEFAULT_ABOUT_TEXT }}">{{ old('about_text', $settings->about_text) }}</textarea>
+                        <p class="rf-hint">Si lo dejas vacío, se muestra el texto de ejemplo.</p>
+                        @error('about_text')
+                            <p class="rf-error"><x-rock-icon name="alert" />{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div @class(['rf-field', 'is-error' => $errors->has('seo_description')])>
+                        <label for="seo_description" class="rf-label">Descripción para Google y redes</label>
+                        <textarea name="seo_description"
+                                  id="seo_description"
+                                  rows="3"
+                                  maxlength="300"
+                                  class="rf-input"
+                                  placeholder="Productora de eventos y conciertos de primer nivel. Conoce nuestros próximos eventos.">{{ old('seo_description', $settings->seo_description) }}</textarea>
+                        <p class="rf-hint">Aparece bajo el nombre del sitio en Google y al compartir la página de inicio. Lo ideal son unos 150 caracteres.</p>
+                        @error('seo_description')
+                            <p class="rf-error"><x-rock-icon name="alert" />{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </section>

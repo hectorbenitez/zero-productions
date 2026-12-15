@@ -35,9 +35,13 @@ class SettingsController extends Controller
             'instagram_url' => ['nullable', 'url', 'max:255'],
             'facebook_url' => ['nullable', 'url', 'max:255'],
             'youtube_url' => ['nullable', 'url', 'max:255'],
+            'tiktok_url' => ['nullable', 'url', 'max:255'],
+            'spotify_url' => ['nullable', 'url', 'max:255'],
             'address' => ['nullable', 'string', 'max:500'],
             'hero_title' => ['nullable', 'string', 'max:255'],
             'hero_subtitle' => ['nullable', 'string', 'max:500'],
+            'about_text' => ['nullable', 'string', 'max:2000'],
+            'seo_description' => ['nullable', 'string', 'max:300'],
         ], [
             'company_name.required' => 'El nombre de la empresa es obligatorio.',
             'company_name.max' => 'El nombre no puede exceder 255 caracteres.',
@@ -46,6 +50,10 @@ class SettingsController extends Controller
             'instagram_url.url' => 'Ingresa una URL de Instagram válida.',
             'facebook_url.url' => 'Ingresa una URL de Facebook válida.',
             'youtube_url.url' => 'Ingresa una URL de YouTube válida.',
+            'tiktok_url.url' => 'Ingresa una URL de TikTok válida.',
+            'spotify_url.url' => 'Ingresa una URL de Spotify válida.',
+            'about_text.max' => 'El texto no puede exceder 2000 caracteres.',
+            'seo_description.max' => 'La descripción no puede exceder 300 caracteres.',
         ]);
 
         $settings = SiteSetting::instance();

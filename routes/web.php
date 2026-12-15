@@ -52,6 +52,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     // Events CRUD
     Route::resource('events', AdminEventController::class)->except(['show']);
     Route::delete('events/{event}/cover', [AdminEventController::class, 'deleteCover'])->name('events.delete-cover');
+    Route::post('events/{event}/duplicate', [AdminEventController::class, 'duplicate'])->name('events.duplicate');
     Route::delete('events/{event}/flyer', [AdminEventController::class, 'deleteFlyer'])->name('events.delete-flyer');
 
     // Event Links
@@ -74,7 +75,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
     // Contact Messages
     Route::get('contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
+    Route::post('contact-messages/bulk', [ContactMessageController::class, 'bulk'])->name('contact-messages.bulk');
     Route::get('contact-messages/{message}', [ContactMessageController::class, 'show'])->name('contact-messages.show');
+    Route::post('contact-messages/{message}/unread', [ContactMessageController::class, 'markUnread'])->name('contact-messages.unread');
     Route::delete('contact-messages/{message}', [ContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
 });
 

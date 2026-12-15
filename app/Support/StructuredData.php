@@ -22,6 +22,8 @@ class StructuredData
             $settings->instagram_url,
             $settings->facebook_url,
             $settings->youtube_url,
+            $settings->tiktok_url,
+            $settings->spotify_url,
         ]));
 
         return array_filter([
