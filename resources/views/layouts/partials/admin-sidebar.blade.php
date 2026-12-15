@@ -2,6 +2,7 @@
     $adminNav = [
         ['route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'icon' => 'home', 'label' => 'Dashboard'],
         ['route' => 'admin.events.index', 'match' => 'admin.events.*', 'icon' => 'date', 'label' => 'Eventos'],
+        ['route' => 'admin.users.index', 'match' => 'admin.users.*', 'icon' => 'lock', 'label' => 'Usuarios'],
         ['route' => 'admin.settings.edit', 'match' => 'admin.settings.*', 'icon' => 'settings', 'label' => 'Configuración'],
         ['route' => 'admin.contact-messages.index', 'match' => 'admin.contact-messages.*', 'icon' => 'mail', 'label' => 'Mensajes', 'badge' => $unreadMessages ?? 0],
     ];
