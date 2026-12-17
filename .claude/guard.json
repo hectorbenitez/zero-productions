@@ -1,0 +1,21 @@
+{
+  "deny": [],
+  "ask": [
+    {
+      "pattern": "\\bgit\\s+push\\b",
+      "reason": "main is production and branches open PRs that deploy on merge; confirm every push"
+    },
+    {
+      "pattern": "artisan\\s+db:seed\\b",
+      "reason": "re-running the seeder duplicates the sample events"
+    },
+    {
+      "pattern": "artisan\\s+images:move-to-storage\\b(?!.*--dry-run)",
+      "reason": "writes images to the production bucket"
+    },
+    {
+      "pattern": "\\bheroku\\s+pg:",
+      "reason": "touches the production database"
+    }
+  ]
+}
